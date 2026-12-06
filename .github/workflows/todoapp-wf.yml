@@ -8,12 +8,11 @@ on:
     branches: ["main"]
 
 env:
-  PythonVersion: 3.8
-  UbuntuVersion: 22.04
+  PythonVersion: "3.8"
 
 jobs:
   python-ci:
-    runs-on: ubuntu-${{ UbuntuVersion }}
+    runs-on: ubuntu-22.04
 
     defaults:
       run:
@@ -29,5 +28,5 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install --upgrade pip && \
+          pip install --upgrade pip &&
           pip install -r requirements.txt
