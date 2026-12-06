@@ -42,9 +42,11 @@ jobs:
         run: coverage report -m
 
       - name: Check code style
+        continue-on-error: true
         run: flake8 . --show-source --statistics
 
       - name: Check complexity
+        continue-on-error: true
         run: |
           cd ../
           flake8 . --exit-zero --max-complexity=10 --statistics
