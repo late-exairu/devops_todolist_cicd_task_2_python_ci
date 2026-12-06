@@ -28,10 +28,29 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install --upgrade pip &&
-          pip install flake8 pytest
+          pip install --upgrade pip
+          pip install coverage flake8
           pip install -r requirements.txt
 
-      - name: Run tests with pytest
+      - name: Run tests
+        run: python manage.py test
+
+      - name: Generate coverage
+        run: coverage run manage.py test
+
+      - name: Show coverage report
+        run: coverage report -m
+
+      - name: Check code style
+        run: flake8 . --show-source --statistics
+
+      - name: Check complexity
         run: |
-          pytest account api lists
+          cd ../
+          flake8 . --exit-zero --max-complexity=10 --statistics
+
+      - name: Upload Python code artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-code
+          path: ./src
