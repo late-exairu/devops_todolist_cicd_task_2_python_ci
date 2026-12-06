@@ -9,11 +9,10 @@ on:
 
 env:
   PythonVersion: "3.8"
-  UbuntuVersion: "22.04"
 
 jobs:
   python-ci:
-    runs-on: ubuntu-${{ env.UbuntuVersion }}
+    runs-on: ubuntu-22.04
 
     defaults:
       run:
